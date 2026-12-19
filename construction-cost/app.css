@@ -1,0 +1,14 @@
+/* مقايسة — app styles */
+.boq-table{width:100%;border-collapse:collapse;font-size:13px}
+.boq-table th{background:var(--panel-2);color:var(--muted);font-size:11.5px;padding:8px;text-align:start;border-bottom:1px solid var(--line)}
+.boq-table td{padding:6px 4px;border-bottom:1px solid var(--line-soft)}
+.boq-table input{padding:7px 8px;font-size:13px;border-radius:8px}
+.boq-table .cat-row td{background:rgba(255,255,255,.03);font-weight:800;padding:8px}
+.sum-line{display:flex;justify-content:space-between;padding:6px 0;font-size:13.5px;border-bottom:1px dashed var(--line-soft)}
+.sum-line.total{font-size:19px;font-weight:800;color:var(--acc);border-bottom:0;padding-top:10px}
+.sum-line small{color:var(--muted);font-weight:500;font-size:11px}
+.rate-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.paper-boq{background:#fff;color:#111;padding:26px;font-family:"Segoe UI",Tahoma,sans-serif;border-radius:4px}
+.paper-boq table{width:100%;border-collapse:collapse;background:#fff;color:#111;font-size:12px}
+.paper-boq th{background:#111827;color:#fff;padding:8px;text-align:right}
+.paper-boq td{padding:7px 8px;border-bottom:1px solid #e5e7eb}

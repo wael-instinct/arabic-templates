@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>التحقق من شهادة</title>
+<meta name="theme-color" content="#070a12">
+<link rel="icon" href="assets/icons/favicon.png">
+<link rel="stylesheet" href="assets/base.css">
+<style>
+  .wrap{max-width:560px;margin:0 auto;padding:28px 16px 60px}
+  .head{text-align:center;margin-bottom:18px}
+  .logo{width:60px;height:60px;border-radius:18px;margin:0 auto 12px;display:grid;place-items:center;font-size:24px;font-weight:800;
+    background:linear-gradient(140deg,var(--acc),var(--acc-2));color:var(--acc-ink);box-shadow:var(--glow)}
+  .res{border-radius:18px;padding:22px;border:1px solid var(--line);background:var(--panel);margin-top:16px}
+  .res.ok{border-color:rgba(49,209,127,.45);background:linear-gradient(180deg,rgba(49,209,127,.12),var(--panel))}
+  .res.bad{border-color:rgba(255,95,126,.45);background:linear-gradient(180deg,rgba(255,95,126,.12),var(--panel))}
+  .foot{text-align:center;font-size:12px;color:var(--muted);margin-top:22px}
+</style>
+</head>
+<body data-accent="gold">
+<div class="wrap">
+  <div class="head">
+    <div class="logo">✓</div>
+    <h1 id="issuer" style="font-size:20px">التحقق من شهادة</h1>
+    <div class="muted small">امسح كود QR الموجود على الشهادة أو أدخل كودها</div>
+  </div>
+  <div class="card">
+    <div class="field"><label>كود الشهادة</label>
+      <div class="row nowrap"><input id="q" placeholder="CERT-XXXXXXXX" style="flex:1"><button class="btn primary" id="go">تحقق</button></div>
+    </div>
+    <div class="row mt"><button class="btn ghost" id="scan">📷 مسح QR بالكاميرا</button></div>
+    <div id="scan-holder" class="mt"></div>
+  </div>
+  <div id="res"></div>
+  <div class="foot">التحقق يعتمد على سجل الشهادات المنشور من الجهة المانحة.</div>
+</div>
+<div id="toasts"></div>
+<script src="config.js"></script>
+<script src="assets/base.js"></script>
+<script src="assets/vendor/qrcode.js"></script>
+<script>
+(function(){
+  var U = IB;
+  var db = U.Store('certificate-verify', { settings: {}, certs: [] });
+  var st = db.get().settings || {}, certs = db.get().certs || [];
+  document.getElementById('issuer').textContent = st.issuer || 'التحقق من شهادة';
+  document.title = 'تحقق — ' + (st.issuer || 'شهادة');
+
+  function render(code){
+    var box = document.getElementById('res');
+    var q = String(code||'').trim().replace(/^CERT:/i,'').toUpperCase();
+    if(!q){ box.innerHTML=''; return; }
+    var c = certs.filter(function(x){ return x.code.toUpperCase()===q; })[0];
+    if(c){
+      box.innerHTML = '<div class="res ok"><span class="badge good">شهادة صحيحة</span>' +
+        '<h2 style="margin:10px 0 4px;font-size:20px">' + U.esc(c.name) + '</h2>' +
+        '<div class="muted">' + U.esc(c.course) + '</div>' +
+        '<div class="kv mt"><span class="k">الكود</span><span class="v num">' + U.esc(c.code) + '</span></div>' +
+        '<div class="kv"><span class="k">تاريخ الإصدار</span><span class="v">' + U.fmtDate(c.date) + '</span></div>' +
+        '<div class="kv"><span class="k">الساعات التدريبية</span><span class="v">' + (c.hours||'-') + '</span></div>' +
+        '<div class="kv"><span class="k">الجهة المانحة</span><span class="v">' + U.esc(st.issuer||'') + '</span></div></div>';
+    } else {
+      box.innerHTML = '<div class="res bad"><span class="badge bad">غير موجودة</span>' +
+        '<p class="mt-s">لا توجد شهادة بهذا الكود في سجل الجهة المانحة. تأكد من الكود أو تواصل مع الجهة.</p></div>';
+    }
+  }
+
+  document.getElementById('go').addEventListener('click', function(){ render(document.getElementById('q').value); });
+  document.getElementById('q').addEventListener('keydown', function(e){ if(e.key==='Enter') render(e.target.value); });
+  var m = location.search.match(/[?&]code=([^&]+)/);
+  if(m){ var code = decodeURIComponent(m[1]); document.getElementById('q').value = code; render(code); }
+
+  document.getElementById('scan').addEventListener('click', async function(){
+    var holder = document.getElementById('scan-holder');
+    holder.innerHTML = '<div style="border-radius:14px;overflow:hidden;background:#000;aspect-ratio:4/3"><video id="v" playsinline muted style="width:100%;height:100%;object-fit:cover"></video></div>';
+    var video = document.getElementById('v'), stream;
+    try { stream = await navigator.mediaDevices.getUserMedia({video:{facingMode:'environment'}}); }
+    catch(e){ holder.innerHTML = '<div class="empty">تعذر فتح الكاميرا</div>'; return; }
+    video.srcObject = stream; await video.play();
+    function stop(){ stream.getTracks().forEach(function(t){t.stop();}); }
+    if('BarcodeDetector' in window){
+      var det = new BarcodeDetector({formats:['qr_code']});
+      (async function loop(){ try { var r = await det.detect(video); if(r && r.length){ stop(); document.getElementById('q').value=r[0].rawValue.replace(/^CERT:/i,''); render(r[0].rawValue); return; } } catch(e){} setTimeout(loop,350); })();
+    } else if(window.ZXing && window.ZXing.BrowserQRCodeReader){
+      var reader = new ZXing.BrowserQRCodeReader();
+      reader.decodeFromVideoDevice(null, video, function(res){ if(res){ stop(); reader.reset(); document.getElementById('q').value = res.getText().replace(/^CERT:/i,''); render(res.getText()); } }).catch(function(){});
+    } else { holder.innerHTML = '<div class="empty">المتصفح لا يدعم قراءة QR</div>'; stop(); }
+  });
+})();
+</script>
+</body>
+</html>

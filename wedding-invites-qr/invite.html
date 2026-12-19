@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>دعوة فرح</title>
+<meta name="theme-color" content="#120a1a">
+<link rel="icon" href="assets/icons/favicon.png">
+<link rel="stylesheet" href="assets/base.css">
+<link rel="stylesheet" href="app.css">
+</head>
+<body data-accent="rose">
+<div style="max-width:640px;margin:0 auto;padding:22px 16px 50px">
+  <div id="inv"></div>
+  <div id="rsvp" class="mt"></div>
+  <div class="center small muted mt">دعوة إلكترونية — تعمل بدون إنترنت</div>
+</div>
+<div id="toasts"></div>
+<script src="config.js"></script>
+<script src="assets/base.js"></script>
+<script src="assets/vendor/qrcode.js"></script>
+<script>
+(function(){
+  var U = IB;
+  var db = U.Store('wedding-invites-qr', { settings: {}, guests: [] });
+  var st = db.get().settings || {}, guests = db.get().guests || [];
+  var code = (location.search.match(/[?&]g=([^&]+)/) || [])[1];
+  code = code ? decodeURIComponent(code) : '';
+  var g = guests.filter(function(x){ return x.code.toUpperCase() === code.toUpperCase(); })[0] || null;
+
+  document.title = (st.bride||'') + ' و' + (st.groom||'') + ' — دعوة فرح';
+
+  function head(){
+    return '<div class="inv-card">' +
+      '<div class="inv-sub">بسم الله الرحمن الرحيم</div>' +
+      '<div class="inv-names">' + U.esc(st.bride||'') + ' و' + U.esc(st.groom||'') + '</div>' +
+      '<div class="inv-sub" style="margin-top:10px">' + U.esc(st.message||'') + '</div>' +
+      '<div class="inv-date">' + U.fmtDateLong(st.date) + '</div>' +
+      '<div class="inv-sub">' + U.timeAr(st.time) + '</div>' +
+      '<div class="inv-venue">' + U.esc(st.venue||'') + '</div>' +
+      (g ? '<div class="inv-actions"><span class="badge acc">' + g.seats + ' كرسي</span>' + (g.table ? '<span class="badge muted">طاولة ' + U.esc(g.table) + '</span>' : '') + '</div>' : '') +
+      '<div class="inv-actions">' + (st.mapUrl ? '<a class="btn primary" target="_blank" rel="noopener" href="' + U.esc(st.mapUrl) + '">الموقع على الخريطة</a>' : '') +
+      (st.contact ? '<a class="btn ghost" href="tel:' + U.esc(st.contact) + '">اتصل بنا</a>' : '') + '</div>' +
+      (g ? '<div class="tiny muted mt" style="opacity:.6">دعوة رقم ' + U.esc(g.code) + '</div>' : '') +
+    '</div>';
+  }
+
+  function render(){
+    document.getElementById('inv').innerHTML = head();
+    var box = document.getElementById('rsvp');
+    if(!g){
+      box.innerHTML = '<div class="card center"><div class="muted">لم نجد دعوتك. تأكد من فتح الرابط المرسل لك، أو تواصل معنا' + (st.contact ? ' على ' + U.esc(st.contact) : '') + '.</div></div>';
+      return;
+    }
+    if(g.status === 'yes'){
+      box.innerHTML = '<div class="card center"><span class="badge good">تم تأكيد حضورك</span><div class="mt-s">' + U.esc(g.name) + ' — ' + g.seats + ' كرسي</div>' +
+        '<div class="small muted mt-s">' + (g.table ? 'طاولة ' + U.esc(g.table) + ' · ' : '') + 'نراكم على خير</div>' +
+        '<button class="btn ghost mt" id="change">تغيير الرد</button></div>';
+    } else if(g.status === 'no'){
+      box.innerHTML = '<div class="card center"><span class="badge bad">تم تسجيل الاعتذار</span><div class="mt-s small muted">شكرًا لإبلاغنا، هنفتقدكم.</div>' +
+        '<button class="btn ghost mt" id="change">تغيير الرد</button></div>';
+    } else {
+      box.innerHTML = '<div class="card"><div class="card-h"><h3>تأكيد الحضور</h3></div>' +
+        '<div class="field"><label>عدد الأشخاص</label><input id="seats" type="number" min="1" max="10" value="' + g.seats + '"></div>' +
+        '<div class="row mt"><button class="btn primary" id="yes">أكيد الحضور</button><button class="btn ghost" id="no">أعتذر</button></div></div>';
+    }
+    var yes = document.getElementById('yes'), no = document.getElementById('no'), ch = document.getElementById('change');
+    if(yes) yes.onclick = function(){
+      g.seats = Math.max(1, Number(document.getElementById('seats').value) || 1);
+      g.status = 'yes'; db.save(); U.toast('تم تأكيد الحضور، شكرًا!', 'good'); render();
+    };
+    if(no) no.onclick = function(){ g.status = 'no'; db.save(); U.toast('تم تسجيل الاعتذار'); render(); };
+    if(ch) ch.onclick = function(){ g.status = 'pending'; db.save(); render(); };
+  }
+  render();
+})();
+</script>
+</body>
+</html>

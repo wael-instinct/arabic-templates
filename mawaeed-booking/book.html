@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>احجز موعدك</title>
+<meta name="theme-color" content="#070a12">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="assets/icons/icon-192.png">
+<link rel="stylesheet" href="assets/base.css">
+<style>
+  .pub{max-width:640px;margin:0 auto;padding:18px 16px 60px}
+  .pub-head{text-align:center;padding:22px 0 8px}
+  .pub-logo{width:64px;height:64px;border-radius:20px;margin:0 auto 12px;display:grid;place-items:center;
+    background:linear-gradient(140deg,var(--acc),var(--acc-2));color:var(--acc-ink);font-size:26px;font-weight:800;box-shadow:var(--glow)}
+  .step{background:linear-gradient(180deg,var(--panel-2),var(--panel));border:1px solid var(--line);border-radius:18px;padding:16px;margin-bottom:12px}
+  .step h3{font-size:15px;margin-bottom:10px;display:flex;align-items:center;gap:8px}
+  .step h3 .n{width:22px;height:22px;border-radius:50%;background:var(--acc-soft);color:var(--acc);display:grid;place-items:center;font-size:12px}
+  .svc-opt{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:12px;border:1px solid var(--line-strong);border-radius:12px;cursor:pointer;margin-bottom:8px;background:#0a1220}
+  .svc-opt.active{border-color:var(--acc);background:var(--acc-soft)}
+  .svc-opt .nm{font-weight:700}
+  .svc-opt .mt2{font-size:12px;color:var(--muted)}
+  .done-box{text-align:center;padding:26px 18px;border-radius:20px;border:1px solid rgba(49,209,127,.35);background:var(--good-soft)}
+  .done-box .code{font-size:28px;font-weight:800;letter-spacing:2px;margin:8px 0}
+  .foot{text-align:center;font-size:12px;color:var(--muted);margin-top:20px}
+  .closed{padding:26px;text-align:center;border:1px dashed var(--line-strong);border-radius:18px;color:var(--muted)}
+</style>
+</head>
+<body data-accent="teal">
+<div class="pub">
+  <div class="pub-head">
+    <div class="pub-logo">م</div>
+    <h1 id="bizName" style="font-size:22px">احجز موعدك</h1>
+    <div class="muted small" id="bizSub">اختر الخدمة والوقت المناسب</div>
+  </div>
+  <div id="app"></div>
+  <div class="foot" id="foot"></div>
+</div>
+<div id="toasts"></div>
+<script src="config.js"></script>
+<script src="assets/base.js"></script>
+<script src="book.js"></script>
+</body>
+</html>

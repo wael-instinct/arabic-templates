@@ -1,0 +1,39 @@
+/* فاتورة — app styles */
+.doc-head{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.items-table{width:100%;border-collapse:collapse;font-size:13px}
+.items-table th{background:var(--panel-2);color:var(--muted);font-size:11.5px;padding:8px 6px;text-align:start;border-bottom:1px solid var(--line)}
+.items-table td{padding:6px 4px;border-bottom:1px solid var(--line-soft);vertical-align:top}
+.items-table input{padding:8px 9px;border-radius:8px;font-size:13px}
+.items-table .num-col{width:80px}
+.items-table .price-col{width:110px}
+.items-table .disc-col{width:80px}
+.items-table .del-col{width:40px}
+.total-box{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px}
+.total-box .kv{padding:6px 0}
+.total-box .grand{font-size:18px;font-weight:800;color:var(--acc)}
+.type-switch{display:inline-flex;background:var(--panel-2);border:1px solid var(--line);border-radius:12px;padding:3px}
+.type-switch button{border:0;background:none;color:var(--muted);font-weight:700;padding:8px 18px;border-radius:9px;cursor:pointer;font-size:13.5px}
+.type-switch button.active{background:linear-gradient(135deg,var(--acc),var(--acc-2));color:var(--acc-ink)}
+.paper{
+  background:#fff;color:#111;border-radius:6px;padding:26px 28px;font-family:"Segoe UI",Tahoma,sans-serif;
+  box-shadow:0 20px 50px -25px #000;max-width:820px;margin:0 auto;
+}
+.paper table{width:100%;border-collapse:collapse;background:#fff;color:#111;font-size:12.5px}
+.paper th{background:#111827;color:#fff;padding:9px 8px;text-align:right;font-size:11.5px}
+.paper td{padding:9px 8px;border-bottom:1px solid #e5e7eb}
+.paper .ph{display:flex;justify-content:space-between;gap:18px;border-bottom:3px solid #111827;padding-bottom:14px;margin-bottom:18px}
+.paper .ph h2{margin:0;font-size:22px;color:#111827}
+.paper .ph .muted{color:#6b7280}
+.paper .logo{max-height:64px;max-width:160px;object-fit:contain}
+.paper .meta{text-align:left;font-size:12px;color:#374151;line-height:1.9}
+.paper .totals{margin-top:14px;display:flex;justify-content:flex-start}
+.paper .totals table{width:320px}
+.paper .totals td{border:0;padding:5px 8px}
+.paper .grand td{background:#111827;color:#fff;font-weight:700;font-size:14px}
+.paper .words{margin-top:14px;padding:10px 12px;background:#f3f4f6;border-radius:6px;font-size:12.5px}
+.paper .foot{margin-top:22px;border-top:1px dashed #cbd5e1;padding-top:12px;font-size:11.5px;color:#4b5563;display:flex;justify-content:space-between;gap:16px}
+.chip-status{font-size:11px}
+.logo-drop{border:1px dashed var(--line-strong);border-radius:12px;padding:14px;text-align:center;cursor:pointer;color:var(--muted);font-size:12.5px}
+.logo-drop:hover{border-color:var(--acc);color:var(--text)}
+.logo-prev{max-height:60px;max-width:150px;object-fit:contain;margin-top:8px}
+@media print{.paper{box-shadow:none;padding:0;max-width:none}}

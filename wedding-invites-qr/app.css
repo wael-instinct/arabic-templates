@@ -1,0 +1,19 @@
+/* دعوة — app styles */
+.inv-card{
+  max-width:640px;margin:0 auto;background:linear-gradient(160deg,#1a1024,#120a1a 60%,#0b0714);
+  border:1px solid rgba(255,143,168,.35);border-radius:24px;padding:30px 24px;text-align:center;position:relative;overflow:hidden;
+}
+.inv-card::before{content:"";position:absolute;inset:-60px;background:radial-gradient(circle at 20% 10%,rgba(255,143,168,.18),transparent 55%),radial-gradient(circle at 80% 90%,rgba(167,139,250,.18),transparent 55%)}
+.inv-card > *{position:relative}
+.inv-names{font-size:30px;font-weight:800;letter-spacing:-.5px;background:linear-gradient(135deg,#ffd7e0,#a78bfa);-webkit-background-clip:text;background-clip:text;color:transparent}
+.inv-sub{color:var(--text-2);font-size:13px;margin-top:6px}
+.inv-date{margin-top:18px;font-size:20px;font-weight:800}
+.inv-venue{color:var(--muted);font-size:13.5px;margin-top:4px}
+.inv-actions{display:flex;gap:10px;justify-content:center;margin-top:20px;flex-wrap:wrap}
+.ticket{display:flex;gap:14px;align-items:center;padding:14px;border:1px solid var(--line);border-radius:16px;background:var(--panel)}
+.ticket .qr{background:#fff;padding:6px;border-radius:10px;line-height:0}
+.stat-mini{display:flex;gap:8px;flex-wrap:wrap}
+.pill{padding:6px 12px;border-radius:99px;border:1px solid var(--line);font-size:12.5px;font-weight:700;background:var(--panel)}
+.pill.ok{border-color:rgba(49,209,127,.4);color:#8ff0bd;background:var(--good-soft)}
+.pill.no{border-color:rgba(255,95,126,.4);color:#ffb3c1;background:var(--bad-soft)}
+.pill.wait{border-color:rgba(255,182,46,.4);color:#ffd98a;background:var(--warn-soft)}

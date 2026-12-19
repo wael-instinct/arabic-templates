@@ -1,0 +1,17 @@
+/* أمر شغل — app styles */
+.kanban{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.kcol{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:10px;min-height:180px}
+.kcol h4{font-size:12.5px;color:var(--muted);margin-bottom:10px;display:flex;justify-content:space-between}
+.job{background:linear-gradient(180deg,var(--panel-2),var(--panel));border:1px solid var(--line);border-radius:12px;padding:10px;margin-bottom:8px;cursor:grab}
+.job:hover{border-color:var(--line-strong)}
+.job .t{font-weight:700;font-size:13px;line-height:1.4}
+.job .m{font-size:11px;color:var(--muted);margin-top:4px}
+.job .foot{display:flex;justify-content:space-between;align-items:center;margin-top:8px;font-size:11px}
+.prio{width:8px;height:8px;border-radius:50%;display:inline-block}
+.prio.high{background:var(--bad)}.prio.mid{background:var(--warn)}.prio.low{background:var(--info)}
+.timeline{border-inline-start:2px solid var(--line-strong);margin-inline-start:8px;padding-inline-start:14px}
+.timeline .ev{position:relative;padding-bottom:12px;font-size:13px}
+.timeline .ev::before{content:"";position:absolute;inset-inline-start:-21px;top:5px;width:9px;height:9px;border-radius:50%;background:var(--acc)}
+.parts-table input{padding:7px 8px;font-size:13px}
+@media (max-width:900px){.kanban{grid-template-columns:1fr 1fr}}
+@media (max-width:600px){.kanban{grid-template-columns:1fr}}
